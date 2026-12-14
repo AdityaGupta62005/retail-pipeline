@@ -1,0 +1,11 @@
+.env
+data/*.csv
+__pycache__/
+.venv/
+*.pyc
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+data/*.csv
+docs/powerbi_guide.md

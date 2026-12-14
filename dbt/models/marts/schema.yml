@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: dim_store
+    columns:
+      - name: store_id
+        tests: [unique, not_null]
+
+  - name: dim_product
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: dim_employee
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]
+
+  - name: fact_sales
+    description: One row per valid order or return. Zero-revenue completed orders excluded.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: store_id
+        tests:
+          - relationships:
+              to: ref('dim_store')
+              field: store_id
+      - name: employee_id
+        tests:
+          - relationships:
+              to: ref('dim_employee')
+              field: employee_id
+      - name: product_id
+        tests:
+          - relationships:
+              to: ref('dim_product')
+              field: product_id
+
+  - name: fact_excluded_orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+
+  - name: store_monthly_performance
+    columns:
+      - name: store_id
+        tests: [not_null]
+      - name: net_sales
+        tests: [not_null]
+
+  - name: employee_monthly_incentive
+    columns:
+      - name: employee_id
+        tests: [not_null]
+      - name: incentive_amount
+        tests: [not_null]

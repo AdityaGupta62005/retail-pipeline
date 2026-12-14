@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Data exactly as received from the generator / Kafka consumer.
+    tables:
+      - name: stores
+      - name: employees
+      - name: products
+      - name: orders
